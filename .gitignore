@@ -1,0 +1,4 @@
+# состояние Spark (offsets + state store) — пересоздаётся при запуске
+checkpoints/
+.DS_Store
+__pycache__/
