@@ -1,0 +1,18 @@
+events до replay: 14400
+ Container s2-spark Stopping 
+ Container s2-spark Stopped 
+checkpoint raw удалён -> raw начнёт с earliest offset
+ Container s2-kafka Waiting 
+ Container s2-kafka Healthy 
+ Container streaming-lab-2-kafka-init-1 Starting 
+ Container streaming-lab-2-kafka-init-1 Started 
+ Container streaming-lab-2-kafka-init-1 Waiting 
+ Container s2-pg Waiting 
+ Container s2-pg Healthy 
+ Container streaming-lab-2-kafka-init-1 Exited 
+ Container s2-spark Starting 
+ Container s2-spark Started 
+ждём, пока новый запуск raw перечитает все 15111 сообщений...
+events после replay: 14400 (перечитано сообщений: 15111)
+c7fb32b8 | 29 | 15111 | 14400
+7c6511a9 | 4 | 15111 | 0

@@ -1,0 +1,67 @@
+=== 0. Эталон генератора (results/producer_summary.json)
+{
+  "unique": 14400,
+  "duplicates": 711,
+  "late": 1508,
+  "very_late": 267,
+  "messages_sent": 15111,
+  "out_of_order": 8308,
+  "real_seconds": 137.5
+}
+COPY 40
+=== 0b. Сообщений в логе Kafka (сумма конечных offset'ов по партициям)
+telemetry:0:4526
+telemetry:1:5304
+telemetry:2:5281
+total messages in topic: 15111
+=== 1. Сколько событий в приёмнике и есть ли дубли
+ rows_in_events | distinct_event_id | duplicates_in_events 
+----------------+-------------------+----------------------
+          14400 |             14400 |                    0
+(1 row)
+
+=== 2. Что делал приёмник raw: пришло из Kafka / записано / отсечено как дубль
+  run_id  | batches | rows_in | rows_written | rejected_as_duplicate |          first_batch          |          last_batch           
+----------+---------+---------+--------------+-----------------------+-------------------------------+-------------------------------
+ c7fb32b8 |      29 |   15111 |        14400 |                   711 | 2026-11-28 14:56:08.721979+00 | 2026-11-28 14:58:30.617258+00
+(1 row)
+
+=== 3. Суточный отчёт против эталона генератора (должно быть 0 расхождений)
+    day     | truth_events | report_events | truth_sum_temp | report_sum_temp | mismatched_sensors 
+------------+--------------+---------------+----------------+-----------------+--------------------
+ 2026-11-27 |         7200 |          7200 |      146427.84 |       146427.84 |                  0
+ 2026-11-28 |         7200 |          7200 |      146355.55 |       146355.55 |                  0
+(2 rows)
+
+=== 4. Живой мониторинг (окна с водяным знаком) против эталона
+ truth_events | live_events | missing_in_live | live_windows 
+--------------+-------------+-----------------+--------------
+        14400 |       14220 |             180 |         2400
+(1 row)
+
+=== 4b. Кого именно нет в live: по каждому окну пропавшие против «очень поздних» (> 10 мин)
+ missing_in_live | very_late_total | windows_missing_not_very_late | windows_overcounted_in_live 
+-----------------+-----------------+-------------------------------+-----------------------------
+             180 |             267 |                             0 |                           0
+(1 row)
+
+=== 5. Те же события, разложенные по суткам: event-time против processing-time (sent_at)
+    day     | by_event_time | by_processing_time 
+------------+---------------+--------------------
+ 2026-11-27 |          7200 |               7126
+ 2026-11-28 |          7200 |               7274
+(2 rows)
+
+=== 6. Задержки доставки (sent_at - event_time)
+ bucket |                  delay                   | events 
+--------+------------------------------------------+--------
+      1 | 0-5 s (норма)                            |  12625
+      3 | 30 s - 5 min (late, в водяном знаке)     |   1508
+      5 | 10-20 min (very late, за водяным знаком) |    267
+(3 rows)
+
+=== 7. Spark: сколько строк отброшено водяным знаком (results/progress.jsonl)
+query=live  microbatches=  29 input_rows=15111
+query=raw   microbatches=  29 input_rows=15111
+query=live  state_operator[0]=stateStoreSave               numRowsDroppedByWatermark=0
+query=live  state_operator[1]=dedupeWithinWatermark        numRowsDroppedByWatermark=189

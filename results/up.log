@@ -1,0 +1,116 @@
+==> 1/3 сборка образов spark и producer
+ Image streaming-lab-2-spark Building 
+ Image streaming-lab-2-producer Building 
+#1 [internal] load local bake definitions
+#1 reading from stdin 1.03kB done
+#1 DONE 0.0s
+
+#2 [spark internal] load build definition from Dockerfile
+#2 transferring dockerfile: 895B done
+#2 DONE 0.0s
+
+#3 [producer internal] load build definition from Dockerfile
+#3 transferring dockerfile: 197B done
+#3 DONE 0.0s
+
+#4 [spark internal] load metadata for docker.io/library/spark:3.5.6-scala2.12-java17-python3-ubuntu
+#4 DONE 0.2s
+
+#5 [producer internal] load metadata for docker.io/library/python:3.12-slim
+#5 DONE 0.2s
+
+#6 [spark internal] load .dockerignore
+#6 transferring context: 2B done
+#6 DONE 0.0s
+
+#7 [producer internal] load .dockerignore
+#7 transferring context: 2B done
+#7 DONE 0.0s
+
+#8 [producer internal] load build context
+#8 transferring context: 33B done
+#8 DONE 0.0s
+
+#9 [producer 1/3] FROM docker.io/library/python:3.12-slim@sha256:5b5fe805d367f8f5a359ded6ab2652b7f9a206453ee6ee789c0045ba6ec15016
+#9 resolve docker.io/library/python:3.12-slim@sha256:5b5fe805d367f8f5a359ded6ab2652b7f9a206453ee6ee789c0045ba6ec15016 done
+#9 DONE 0.0s
+
+#10 [spark 1/2] FROM docker.io/library/spark:3.5.6-scala2.12-java17-python3-ubuntu@sha256:5040bcc785d7b0935040fde279add3091eaaa1fe1a122745dd1ec545e67d834b
+#10 resolve docker.io/library/spark:3.5.6-scala2.12-java17-python3-ubuntu@sha256:5040bcc785d7b0935040fde279add3091eaaa1fe1a122745dd1ec545e67d834b done
+#10 DONE 0.0s
+
+#11 [producer 2/3] RUN pip install --no-cache-dir confluent-kafka==2.6.1
+#11 CACHED
+
+#12 [spark 2/2] RUN cd /opt/spark/jars  && curl -fsSLO https://repo1.maven.org/maven2/org/apache/spark/spark-sql-kafka-0-10_2.12/3.5.6/spark-sql-kafka-0-10_2.12-3.5.6.jar  && curl -fsSLO https://repo1.maven.org/maven2/org/apache/spark/spark-token-provider-kafka-0-10_2.12/3.5.6/spark-token-provider-kafka-0-10_2.12-3.5.6.jar  && curl -fsSLO https://repo1.maven.org/maven2/org/apache/kafka/kafka-clients/3.4.1/kafka-clients-3.4.1.jar  && curl -fsSLO https://repo1.maven.org/maven2/org/apache/commons/commons-pool2/2.11.1/commons-pool2-2.11.1.jar  && python3 -m pip install --no-cache-dir psycopg2-binary==2.9.10
+#12 CACHED
+
+#13 [producer 3/3] COPY producer.py /app/producer.py
+#13 CACHED
+
+#14 [producer] exporting to image
+#14 exporting layers done
+#14 exporting manifest sha256:f46052623d0695a1711a02e3293dd8a70c31b95cc167117cda302ae1670acbb4 done
+#14 exporting config sha256:cfeed8ca120984124cff90d3eade39499b9085e359bea1961d88f383b82d9679 done
+#14 exporting attestation manifest sha256:48375f1227e732cbca7288fe22efc8d28da7b67fdd86aa5ca87c23433889895a 0.0s done
+#14 exporting manifest list sha256:e94b623880689d1c1d7b14a8feb21da581fb85f8ce82ae07a8226f15e60334b0 0.0s done
+#14 naming to docker.io/library/streaming-lab-2-producer:latest done
+#14 unpacking to docker.io/library/streaming-lab-2-producer:latest done
+#14 DONE 0.1s
+
+#15 [spark] exporting to image
+#15 exporting layers done
+#15 exporting manifest sha256:4d43b7f92c72417124982952f6d9767712b1fdfa3851399247226142bcd0ae0a done
+#15 exporting config sha256:5267d4a83d85b2647a669c9adfd858ee77d66c8b54b9967a626a0259b29a6129 done
+#15 exporting attestation manifest sha256:f6970b7bd56957f63bba1dff88ce506b9ea22b93bb0cd65ce498c60744b39c32 0.0s done
+#15 exporting manifest list sha256:d711fee06497ae156752967e8043658ff58c430f2145f3033dd01070b01636c3 done
+#15 naming to docker.io/library/streaming-lab-2-spark:latest done
+#15 unpacking to docker.io/library/streaming-lab-2-spark:latest done
+#15 DONE 0.1s
+
+#16 [producer] resolving provenance for metadata file
+#16 DONE 0.0s
+
+#17 [spark] resolving provenance for metadata file
+#17 DONE 0.0s
+ Image streaming-lab-2-producer Built 
+ Image streaming-lab-2-spark Built 
+==> 2/3 docker compose up -d: kafka, pg -> kafka-init (топик) -> spark
+time="2026-11-28T16:55:57+02:00" level=warning msg="No services to build"
+ Network streaming-lab-2_default Creating 
+ Network streaming-lab-2_default Created 
+ Volume streaming-lab-2_pg-data Creating 
+ Volume streaming-lab-2_pg-data Created 
+ Container s2-pg Creating 
+ Container s2-kafka Creating 
+ Container s2-kafka Created 
+ Container streaming-lab-2-kafka-init-1 Creating 
+ Container s2-pg Created 
+ Container streaming-lab-2-kafka-init-1 Created 
+ Container s2-spark Creating 
+ Container s2-spark Created 
+ Container s2-pg Starting 
+ Container s2-kafka Starting 
+ Container s2-kafka Started 
+ Container s2-kafka Waiting 
+ Container s2-pg Started 
+ Container s2-kafka Healthy 
+ Container streaming-lab-2-kafka-init-1 Starting 
+ Container streaming-lab-2-kafka-init-1 Started 
+ Container s2-pg Waiting 
+ Container streaming-lab-2-kafka-init-1 Waiting 
+ Container s2-pg Healthy 
+ Container streaming-lab-2-kafka-init-1 Exited 
+ Container s2-spark Starting 
+ Container s2-spark Started 
+==> 3/3 ждём старта запросов raw и live
+kafka-init-1  | Created topic telemetry.
+kafka-init-1  | Topic: telemetry	TopicId: KMjfBY2QRL2Veswsf5Uh5g	PartitionCount: 3	ReplicationFactor: 1	Configs: retention.ms=604800000
+s2-spark  | [c7fb32b8] started query raw id=ce75fd59-2222-429a-9599-aed8a332ed84
+s2-spark  | [c7fb32b8] started query live id=6ec1051a-ecbc-4cf9-859b-7ea3e2e842bd
+s2-spark  | [c7fb32b8] streaming: raw + live, watermark=5 minutes, trigger=5 seconds
+NAME                           IMAGE                   COMMAND                  SERVICE      CREATED          STATUS                     PORTS
+s2-kafka                       apache/kafka:3.9.1      "/__cacert_entrypoin…"   kafka        12 seconds ago   Up 11 seconds (healthy)    0.0.0.0:9092->9092/tcp, [::]:9092->9092/tcp
+s2-pg                          postgres:17             "docker-entrypoint.s…"   pg           12 seconds ago   Up 11 seconds (healthy)    0.0.0.0:5433->5432/tcp, [::]:5433->5432/tcp
+s2-spark                       streaming-lab-2-spark   "/opt/entrypoint.sh …"   spark        12 seconds ago   Up 3 seconds               
+streaming-lab-2-kafka-init-1   apache/kafka:3.9.1      "/bin/sh -c '/opt/ka…"   kafka-init   12 seconds ago   Exited (0) 3 seconds ago   

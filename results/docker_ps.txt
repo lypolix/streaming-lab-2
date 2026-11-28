@@ -1,0 +1,18 @@
+NAMES                  IMAGE                    STATUS                       PORTS
+s2-grafana             grafana/grafana:11.6.0   Up 2 minutes (healthy)       0.0.0.0:3000->3000/tcp, [::]:3000->3000/tcp
+s2-spark               streaming-lab-2-spark    Up About an hour             
+s2-pg                  postgres:17              Up About an hour (healthy)   0.0.0.0:5433->5432/tcp, [::]:5433->5432/tcp
+s2-kafka               apache/kafka:3.9.1       Up About an hour (healthy)   0.0.0.0:9092->9092/tcp, [::]:9092->9092/tcp
+
+NAME                           SERVICE      STATUS
+s2-grafana                     grafana      Up 2 minutes (healthy)
+s2-kafka                       kafka        Up About an hour (healthy)
+s2-pg                          pg           Up About an hour (healthy)
+s2-spark                       spark        Up About an hour
+streaming-lab-2-kafka-init-1   kafka-init   Exited (0) About an hour ago
+
+NAME                   MEM USAGE / LIMIT     CPU %
+s2-grafana             97.43MiB / 512MiB     0.19%
+s2-spark               539.1MiB / 2GiB       0.59%
+s2-pg                  39.99MiB / 7.653GiB   1.65%
+s2-kafka               369MiB / 1GiB         1.76%

@@ -1,0 +1,9 @@
+{
+  "unique": 14400,
+  "duplicates": 711,
+  "late": 1508,
+  "very_late": 267,
+  "messages_sent": 15111,
+  "out_of_order": 8308,
+  "real_seconds": 137.5
+}

@@ -1,0 +1,24 @@
+time="2026-11-28T16:56:09+02:00" level=warning msg="No services to build"
+ Container s2-kafka Running 
+time="2026-11-28T16:56:09+02:00" level=warning msg="No services to build"
+ Container s2-kafka Waiting 
+ Container s2-kafka Healthy 
+ Container streaming-lab-2-producer-run-01f5751c889f Creating 
+ Container streaming-lab-2-producer-run-01f5751c889f Created 
+%4|1795877770.397|GETPID|rdkafka#producer-1| [thrd:main]: Failed to acquire idempotence PID from broker kafka:29092/1: Broker: Coordinator load in progress: retrying
+sent 2000 messages, sim time 23:16:33
+sent 4000 messages, sim time 23:32:18
+sent 6000 messages, sim time 23:48:13
+sent 8000 messages, sim time 00:03:58
+sent 10000 messages, sim time 00:19:44
+sent 12000 messages, sim time 00:35:45
+sent 14000 messages, sim time 00:51:44
+{
+  "unique": 14400,
+  "duplicates": 711,
+  "late": 1508,
+  "very_late": 267,
+  "messages_sent": 15111,
+  "out_of_order": 8308,
+  "real_seconds": 137.5
+}
