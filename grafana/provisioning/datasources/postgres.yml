@@ -1,0 +1,17 @@
+# Источник данных создаётся при старте Grafana — руками в UI ничего настраивать не нужно
+apiVersion: 1
+datasources:
+  - name: telemetry-pg
+    uid: telemetry-pg
+    type: grafana-postgresql-datasource
+    url: pg:5432
+    user: postgres
+    secureJsonData:
+      password: postgres
+    jsonData:
+      database: telemetry
+      sslmode: disable
+      postgresVersion: 1700
+      timescaledb: false
+    isDefault: true
+    editable: false

@@ -3,6 +3,7 @@ name: streaming-lab-2
 # Вариант 2 — поток событий без потерь и задвоений. Архитектура Kappa:
 #   producer (IoT-шлюз) -> Kafka (лог, источник правды) -> Spark Structured Streaming
 #     -> PostgreSQL: events (сырые, без дублей) / live_metrics (мониторинг) / daily_report (сутки)
+#     -> Grafana: дашборд живого мониторинга поверх live_metrics
 
 services:
   kafka:
@@ -82,6 +83,31 @@ services:
     depends_on:
       kafka-init: {condition: service_completed_successfully}   # без топика запрос упадёт
       pg: {condition: service_healthy}
+
+  grafana:                               # живой мониторинг поверх live_metrics
+    image: grafana/grafana:11.6.0
+    container_name: s2-grafana
+    ports:
+      - "3000:3000"
+    environment:
+      GF_SECURITY_ADMIN_USER: admin
+      GF_SECURITY_ADMIN_PASSWORD: admin
+      GF_AUTH_ANONYMOUS_ENABLED: "true"            # смотреть дашборд можно без логина
+      GF_AUTH_ANONYMOUS_ORG_ROLE: Viewer
+      GF_DASHBOARDS_DEFAULT_HOME_DASHBOARD_PATH: /var/lib/grafana/dashboards/telemetry.json
+      GF_ANALYTICS_REPORTING_ENABLED: "false"
+      GF_ANALYTICS_CHECK_FOR_UPDATES: "false"
+      GF_PLUGINS_PREINSTALL_DISABLED: "true"        # без скачивания плагинов на старте
+    mem_limit: 512m
+    volumes:
+      - ./grafana/provisioning:/etc/grafana/provisioning:ro   # источник telemetry-pg
+      - ./grafana/dashboards:/var/lib/grafana/dashboards:ro   # готовый дашборд
+    depends_on:
+      pg: {condition: service_healthy}
+    healthcheck:
+      test: ["CMD-SHELL", "wget -qO- http://localhost:3000/api/health | grep -q ok"]
+      interval: 5s
+      retries: 30
 
   producer:                              # симулятор IoT-шлюза, запускается по требованию
     build: ./producer
